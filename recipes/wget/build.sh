@@ -1,7 +1,7 @@
 PKG_CODE="SSTwget"
 VERSION="1.25.0"
 URL="https://ftpmirror.gnu.org/gnu/wget/wget-1.25.0.tar.gz"
-SHA256=""
+SHA256="766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
 
 build_wget() {
     banner "Building: wget ${VERSION}"
@@ -9,6 +9,7 @@ build_wget() {
     rm -rf "$dest" "${WORK}/wget-${VERSION}"
 
     download "${URL}" "${SOURCES}/wget-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/wget-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/wget-${VERSION}.tar.gz"
 
     # gnulib's posix_spawn_file_actions_addchdir module (pulled in via
